@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground: #0f172a;
+  --background: #f8fafc;
+  --card: #ffffff;
+  --card-hover: #f1f5f9;
+  --border: #e2e8f0;
+  --muted: #64748b;
+  --primary: #22c55e;
+  --primary-hover: #16a34a;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --success: #22c55e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground: #f8fafc;
+    --background: #0f172a;
+    --card: #1e293b;
+    --card-hover: #334155;
+    --border: #334155;
+    --muted: #94a3b8;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Status badges */
+.status-pending {
+  @apply bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400;
+}
+
+.status-catching {
+  @apply bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400 animate-pulse;
+}
+
+.status-caught {
+  @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400;
+}
+
+.status-failed {
+  @apply bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400;
+}
+
+.status-cancelled {
+  @apply bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400;
+}
+
+/* Table styles */
+.table-container {
+  @apply overflow-x-auto rounded-lg border border-dark-200 dark:border-dark-700;
+}
+
+.data-table {
+  @apply w-full text-sm;
+}
+
+.data-table thead {
+  @apply bg-dark-50 dark:bg-dark-800 border-b border-dark-200 dark:border-dark-700;
+}
+
+.data-table th {
+  @apply px-4 py-3 text-left font-medium text-dark-600 dark:text-dark-300 uppercase tracking-wider text-xs;
+}
+
+.data-table tbody tr {
+  @apply border-b border-dark-100 dark:border-dark-800 hover:bg-dark-50 dark:hover:bg-dark-800/50 transition-colors;
+}
+
+.data-table td {
+  @apply px-4 py-3;
+}
+
+/* Card animations */
+.card-hover {
+  @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5;
+}
+
+/* Input styles */
+.input-primary {
+  @apply w-full px-4 py-2.5 rounded-lg border border-dark-200 dark:border-dark-700 
+         bg-white dark:bg-dark-800 text-dark-900 dark:text-dark-100
+         focus:ring-2 focus:ring-primary-500 focus:border-transparent
+         placeholder:text-dark-400 dark:placeholder:text-dark-500
+         transition-all duration-200;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply px-4 py-2.5 rounded-lg font-medium
+         bg-primary-500 text-white hover:bg-primary-600
+         focus:ring-2 focus:ring-primary-500 focus:ring-offset-2
+         disabled:opacity-50 disabled:cursor-not-allowed
+         transition-all duration-200;
+}
+
+.btn-secondary {
+  @apply px-4 py-2.5 rounded-lg font-medium
+         bg-dark-100 dark:bg-dark-700 text-dark-700 dark:text-dark-200
+         hover:bg-dark-200 dark:hover:bg-dark-600
+         focus:ring-2 focus:ring-dark-400 focus:ring-offset-2
+         transition-all duration-200;
+}
+
+.btn-danger {
+  @apply px-4 py-2.5 rounded-lg font-medium
+         bg-red-500 text-white hover:bg-red-600
+         focus:ring-2 focus:ring-red-500 focus:ring-offset-2
+         transition-all duration-200;
+}
+
+/* Domain name styling */
+.domain-name {
+  @apply font-mono font-medium text-dark-900 dark:text-dark-100;
+}
+
+.domain-extension {
+  @apply text-dark-500 dark:text-dark-400;
+}
+
+/* Countdown timer */
+.countdown {
+  @apply font-mono tabular-nums;
+}
+
+/* Pulse animation for live status */
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.live-indicator {
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+/* Grid pattern background */
+.grid-pattern {
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .grid-pattern {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
